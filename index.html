@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Agency Email Sequence &amp; Nurture Builder — 15 Automated Sequences</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0f172a; color: #e2e8f0; overflow-x: hidden; }
+  .bg { position: fixed; inset: 0; z-index: 0; background: linear-gradient(135deg, #0f172a 0%, #1e293b 25%, #0f172a 50%, #1e293b 75%, #0f172a 100%); background-size: 400% 400%; animation: gradient 15s ease infinite; }
+  @keyframes gradient { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+  .container { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 40px 20px; }
+  .hero { text-align: center; padding: 80px 0 60px; }
+  .hero h1 { font-size: 48px; font-weight: 800; background: linear-gradient(135deg, #60a5fa, #a78bfa, #f472b6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 16px; line-height: 1.2; }
+  .hero p { font-size: 20px; color: #94a3b8; max-width: 680px; margin: 0 auto 32px; line-height: 1.6; }
+  .btn { display: inline-block; padding: 14px 36px; border-radius: 12px; font-size: 16px; font-weight: 600; text-decoration: none; transition: all .3s; cursor: pointer; border: none; }
+  .btn-primary { background: linear-gradient(135deg, #60a5fa, #a78bfa); color: #fff; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(96,165,250,0.3); }
+  .btn-secondary { background: transparent; color: #e2e8f0; border: 1px solid #334155; margin-left: 12px; }
+  .btn-secondary:hover { border-color: #60a5fa; }
+  
+  .badge { display: inline-block; background: rgba(96,165,250,0.15); color: #60a5fa; padding: 6px 16px; border-radius: 20px; font-size: 14px; font-weight: 600; margin-bottom: 20px; border: 1px solid rgba(96,165,250,0.2); }
+  .stats { display: flex; justify-content: center; gap: 40px; margin-top: 40px; flex-wrap: wrap; }
+  .stat { text-align: center; }
+  .stat-num { font-size: 36px; font-weight: 800; color: #60a5fa; }
+  .stat-label { font-size: 14px; color: #64748b; margin-top: 4px; }
+  
+  .section-title { text-align: center; font-size: 32px; font-weight: 700; margin: 60px 0 12px; }
+  .section-subtitle { text-align: center; color: #94a3b8; font-size: 16px; margin-bottom: 40px; }
+  
+  .sequences-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; margin-top: 20px; }
+  .seq-card { background: rgba(30,41,59,0.8); border: 1px solid #1e293b; border-radius: 16px; padding: 24px; transition: all .3s; }
+  .seq-card:hover { border-color: #60a5fa; transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.3); }
+  .seq-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+  .seq-card .seq-meta { font-size: 13px; color: #60a5fa; margin-bottom: 8px; }
+  .seq-card p { font-size: 14px; color: #94a3b8; line-height: 1.6; }
+  
+  .pricing { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin: 40px 0; }
+  .plan { background: rgba(30,41,59,0.8); border: 1px solid #1e293b; border-radius: 16px; padding: 32px; text-align: center; transition: all .3s; }
+  .plan:hover { border-color: #60a5fa; transform: translateY(-4px); }
+  .plan.featured { border-color: #a78bfa; background: rgba(167,139,250,0.08); position: relative; }
+  .plan.featured::before { content: "BEST VALUE"; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: linear-gradient(135deg, #60a5fa, #a78bfa); color: #fff; padding: 4px 16px; border-radius: 12px; font-size: 12px; font-weight: 700; letter-spacing: 1px; }
+  .plan-name { font-size: 18px; font-weight: 600; color: #94a3b8; margin-bottom: 4px; }
+  .plan-price { font-size: 48px; font-weight: 800; margin: 8px 0; }
+  .plan-price span { font-size: 16px; font-weight: 400; color: #64748b; }
+  .plan-desc { font-size: 14px; color: #64748b; margin-bottom: 20px; }
+  .plan ul { text-align: left; list-style: none; margin: 20px 0; }
+  .plan ul li { padding: 6px 0; font-size: 14px; color: #cbd5e1; }
+  .plan ul li::before { content: "✓ "; color: #60a5fa; font-weight: bold; }
+  .plan .btn { width: 100%; margin-top: 8px; }
+  
+  .faq { max-width: 800px; margin: 40px auto; }
+  .faq-item { border-bottom: 1px solid #1e293b; padding: 20px 0; }
+  .faq-q { font-size: 16px; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+  .faq-q::after { content: "+"; font-size: 20px; color: #60a5fa; }
+  .faq-a { font-size: 14px; color: #94a3b8; line-height: 1.7; margin-top: 12px; display: none; }
+  .faq-item.open .faq-q::after { content: "−"; }
+  .faq-item.open .faq-a { display: block; }
+  
+  .cta-section { text-align: center; padding: 60px 0; }
+  .cta-section h2 { font-size: 32px; font-weight: 700; margin-bottom: 12px; }
+  .cta-section p { color: #94a3b8; max-width: 500px; margin: 0 auto 24px; }
+  
+  .email-form { display: flex; gap: 12px; max-width: 480px; margin: 0 auto; flex-wrap: wrap; justify-content: center; }
+  .email-form input { flex: 1; min-width: 200px; padding: 14px 20px; border-radius: 12px; border: 1px solid #334155; background: #1e293b; color: #e2e8f0; font-size: 16px; outline: none; }
+  .email-form input:focus { border-color: #60a5fa; }
+  
+  footer { text-align: center; padding: 40px 0; color: #475569; font-size: 14px; }
+  footer a { color: #60a5fa; text-decoration: none; }
+  
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 32px; }
+    .hero p { font-size: 16px; }
+    .stats { gap: 20px; }
+    .pricing { grid-template-columns: 1fr; }
+    .btn-secondary { margin-left: 0; margin-top: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="container">
+
+<section class="hero">
+  <div class="badge">🔥 Just Launched</div>
+  <h1>AI Agency Email Sequence<br>&amp; Nurture Builder</h1>
+  <p>15 ready-to-use email sequences — 62 templates total — covering the entire client lifecycle from demo to retention. Copy, paste, and deploy in minutes.</p>
+  <a href="#pricing" class="btn btn-primary">Buy Bundle — $37</a>
+  <a href="#sequences" class="btn btn-secondary">View All Sequences</a>
+  <div class="stats">
+    <div class="stat"><div class="stat-num">15</div><div class="stat-label">Sequences</div></div>
+    <div class="stat"><div class="stat-num">62</div><div class="stat-label">Email Templates</div></div>
+    <div class="stat"><div class="stat-num">7</div><div class="stat-label">Lifecycle Stages</div></div>
+    <div class="stat"><div class="stat-num">$37</div><div class="stat-label">Bundle Price</div></div>
+  </div>
+</section>
+
+<h2 class="section-title" id="sequences">All 15 Email Sequences</h2>
+<p class="section-subtitle">Every stage of the client journey, covered end-to-end</p>
+
+<div class="sequences-grid">
+  <div class="seq-card">
+    <h3>📞 Post-Demo Follow-Up</h3>
+    <div class="seq-meta">5 emails · 7-day sequence</div>
+    <p>From "thanks for your time" to "let's get started" — guide warm leads through objections with case studies, ROI projections, and urgency.</p>
+  </div>
+  <div class="seq-card">
+    <h3>🚀 New Client Onboarding</h3>
+    <div class="seq-meta">6 emails · 14-day sequence</div>
+    <p>Welcome new clients with a structured onboarding journey: roadmap, discovery call, checklist, team intros, and first success milestone.</p>
+  </div>
+  <div class="seq-card">
+    <h3>📊 30-Day Success Check-In</h3>
+    <div class="seq-meta">4 emails · 5-day sequence</div>
+    <p>Preview impact reports, schedule reviews, and extend roadmaps — turn the 30-day mark into a renewal and expansion opportunity.</p>
+  </div>
+  <div class="seq-card">
+    <h3>🏆 Quarterly Business Review</h3>
+    <div class="seq-meta">4 emails · 10-day sequence</div>
+    <p>Prepare clients for QBRs with pre-meeting materials, deliver polished summaries, and align on next-quarter goals.</p>
+  </div>
+  <div class="seq-card">
+    <h3>📈 Upsell &amp; Cross-Sell</h3>
+    <div class="seq-meta">5 emails · 10-day sequence</div>
+    <p>Identify expansion-ready clients and guide them toward higher-value services with social proof, bundle pricing, and one-click meetings.</p>
+  </div>
+  <div class="seq-card">
+    <h3>🔄 Re-Engagement</h3>
+    <div class="seq-meta">4 emails · 10-day sequence</div>
+    <p>Win back low-engagement clients with what's new, a quick win, honest feedback requests, and a free strategy session offer.</p>
+  </div>
+  <div class="seq-card">
+    <h3>🤝 Referral Request</h3>
+    <div class="seq-meta">3 emails · 7-day sequence</div>
+    <p>Turn happy clients into your best sales channel with shareable referral kits, discount codes, and thank-you gifts.</p>
+  </div>
+  <div class="seq-card">
+    <h3>🛑 Churn Prevention</h3>
+    <div class="seq-meta">5 emails · 7-day sequence</div>
+    <p>Save at-risk clients with empathy-driven outreach: find the real problem, offer alternatives, recap value, and leave the door open.</p>
+  </div>
+  <div class="seq-card">
+    <h3>👋 Welcome Series</h3>
+    <div class="seq-meta">4 emails · 7-day sequence</div>
+    <p>First impressions that convert — introduce your agency, showcase your value in 90 seconds, and book the demo.</p>
+  </div>
+  <div class="seq-card">
+    <h3>📬 Monthly Newsletter</h3>
+    <div class="seq-meta">Ongoing template</div>
+    <p>Industry trends, client success stories, product updates, and actionable tips — a template you can fill and send in 15 minutes.</p>
+  </div>
+  <div class="seq-card">
+    <h3>📝 Case Study Request</h3>
+    <div class="seq-meta">3 emails · 7-day sequence</div>
+    <p>Capture success stories when they're fresh — pre-filled templates make it effortless for clients to say yes.</p>
+  </div>
+  <div class="seq-card">
+    <h3>🔄 Renewal Reminder</h3>
+    <div class="seq-meta">4 emails · 46-day sequence</div>
+    <p>Start 60 days early with impact reports, early-bird pricing, and a finalized proposal — lock in renewals before they expire.</p>
+  </div>
+  <div class="seq-card">
+    <h3>📋 Feedback Collection</h3>
+    <div class="seq-meta">3 emails · 7-day sequence</div>
+    <p>Short surveys after key milestones, plus a "you spoke, we acted" follow-up that shows clients you listen.</p>
+  </div>
+  <div class="seq-card">
+    <h3>🎤 Webinar/Event Follow-Up</h3>
+    <div class="seq-meta">4 emails · 7-day sequence</div>
+    <p>Recording, slides, cheat sheets, and a personalized booking link — turn event attendees into pipeline.</p>
+  </div>
+  <div class="seq-card">
+    <h3>🎄 Holiday/Seasonal</h3>
+    <div class="seq-meta">2 emails · seasonal</div>
+    <p>Thoughtful seasonal outreach that builds relationships without selling — perfect for holidays and new year planning.</p>
+  </div>
+</div>
+
+<h2 class="section-title" id="pricing">Simple Pricing</h2>
+<p class="section-subtitle">Pick the plan that fits your agency</p>
+
+<div class="pricing">
+  <div class="plan">
+    <div class="plan-name">Single Sequence</div>
+    <div class="plan-price">$12<span> /ea</span></div>
+    <div class="plan-desc">One email sequence of your choice</div>
+    <ul>
+      <li>1 sequence with all emails</li>
+      <li>Copy-paste ready templates</li>
+      <li>Timing recommendations</li>
+      <li>Personal use license</li>
+    </ul>
+    <a href="#" class="btn btn-secondary">Coming Soon</a>
+  </div>
+  <div class="plan featured">
+    <div class="plan-name">Full Bundle</div>
+    <div class="plan-price">$37</div>
+    <div class="plan-desc">All 15 sequences · Save 56%</div>
+    <ul>
+      <li>All 15 sequences (62 emails)</li>
+      <li>Implementation guide</li>
+      <li>A/B testing playbook</li>
+      <li>Metrics benchmarks</li>
+      <li>Personal use license</li>
+      <li>Free updates forever</li>
+    </ul>
+    <a href="#" class="btn btn-primary">Buy Bundle — $37</a>
+  </div>
+  <div class="plan">
+    <div class="plan-name">Agency License</div>
+    <div class="plan-price">$97</div>
+    <div class="plan-desc">Unlimited use across all clients</div>
+    <ul>
+      <li>Everything in Bundle</li>
+      <li>Use across unlimited client accounts</li>
+      <li>White-label ready</li>
+      <li>Team collaboration access</li>
+      <li>Priority support</li>
+      <li>Custom sequence requests</li>
+    </ul>
+    <a href="#" class="btn btn-secondary">Coming Soon</a>
+  </div>
+</div>
+
+<h2 class="section-title" id="faq">Frequently Asked Questions</h2>
+<div class="faq">
+  <div class="faq-item open">
+    <div class="faq-q">What format are the sequences in?</div>
+    <div class="faq-a">All sequences are provided as Markdown files (easy to copy-paste into any email platform) and as plain text with HTML formatting. You get both formats. Works with Mailchimp, ConvertKit, ActiveCampaign, HubSpot, and any ESP.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">Can I modify the templates?</div>
+    <div class="faq-a">Absolutely. You get full editing rights. Change subject lines, swap CTAs, adjust timing — make each sequence your own. The bundle and agency licenses include full modification rights.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">Do I need technical skills to use these?</div>
+    <div class="faq-a">Zero technical skills required. Copy the template, paste it into your email platform, personalize the {{brackets}}, and hit send. The implementation guide walks you through everything.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">What's included in the Agency License?</div>
+    <div class="faq-a">Unlimited use across all your clients and team members. You can white-label the templates, customize them per client, and even request custom sequences. Perfect for agencies managing 5+ client accounts.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">How do I receive the files after purchase?</div>
+    <div class="faq-a">Immediate digital download as a ZIP file containing all 15 sequence files, the implementation guide, benchmarks, and bonus A/B testing playbook. You also get lifetime updates.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">What's your refund policy?</div>
+    <div class="faq-a">30-day money-back guarantee. If the sequences don't help you improve your email performance, we'll refund your purchase — no questions asked.</div>
+  </div>
+</div>
+
+<section class="cta-section">
+  <h2>Ready to automate your client lifecycle?</h2>
+  <p>Get 62 email templates across 15 sequences — deploy in minutes, not months.</p>
+  <div class="email-form">
+    <input type="email" placeholder="Enter your email for early access + 20% off">
+    <button class="btn btn-primary">Get Early Access</button>
+  </div>
+  <p style="font-size:12px; color:#475569; margin-top:12px;">Join 100+ agencies using AI automation workflows</p>
+</section>
+
+<footer>
+  <p>© 2026 AI Revenue Toolkit by <a href="https://github.com/Tennie321">Tennie321</a> · Part of the <a href="https://tennie321.github.io/ai-revenue-toolkit/">AI Revenue Toolkit</a> suite</p>
+  <p style="margin-top:8px;"><a href="https://github.com/Tennie321/ai-email-sequence-builder">GitHub</a></p>
+</footer>
+
+</div>
+
+<script>
+document.querySelectorAll('.faq-item').forEach(item => {
+  item.querySelector('.faq-q').addEventListener('click', () => {
+    item.classList.toggle('open');
+  });
+});
+</script>
+
+</body>
+</html>
